@@ -138,6 +138,25 @@
       background: var(--primary);
       color: #ffffff;
     }
+    .profile-emails {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .profile-emails a {
+      font-size: 0.86rem;
+      color: var(--primary);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .profile-emails a:hover {
+      text-decoration: underline;
+      color: var(--primary-dark);
+    }
 
     .about-content h3 {
       font-size: 1.15rem;
@@ -362,7 +381,6 @@
       <a href="#expertise">Expertise</a>
       <a href="#awards">Presentations &amp; Awards</a>
       <a href="https://drive.google.com/file/d/1_PdzX_p5U2GtF3lUztXGjNYxgKlC100U/view" target="_blank" rel="noopener noreferrer">CV</a>
-      <a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -378,6 +396,10 @@
           <a href="https://scholar.google.com/citations?user=xe601NsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
           <a href="https://orcid.org/0000-0003-2725-9250" target="_blank" rel="noopener noreferrer">ORCID</a>
           <a href="https://www.researchgate.net/profile/Ayodeji-Oyedeji-4?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+        </div>
+        <div class="profile-emails" aria-label="Email addresses">
+          <a href="mailto:oyedejiayodeji@sun.ac.za">oyedejiayodeji@sun.ac.za</a>
+          <a href="mailto:oyedejiayodeji@yahoo.com">oyedejiayodeji@yahoo.com</a>
         </div>
       </div>
       <div class="about-content">
@@ -706,7 +728,7 @@
   <!-- Active Tab Highlight on Scroll -->
   <script>
     (function () {
-      const sectionIds = ["home", "education", "research", "expertise", "awards", "contact"];
+      const sectionIds = ["home", "education", "research", "expertise", "awards"];
       const navLinks = document.querySelectorAll('#main-nav a[href^="#"]');
 
       function updateActiveTab() {
@@ -718,10 +740,6 @@
           if (el && el.offsetTop <= scrollPos) {
             currentId = id;
           }
-        }
-
-        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 40) {
-          currentId = "contact";
         }
 
         navLinks.forEach((link) => {
