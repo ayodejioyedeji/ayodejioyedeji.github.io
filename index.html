@@ -1,4 +1,144 @@
-.profile-emails {
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayodeji N. Oyedeji, PhD | Industrial &amp; Materials Engineer</title>
+  <style>
+    :root {
+      --primary: #2d6e93;
+      --primary-dark: #225470;
+      --bg: #ffffff;
+      --surface: #f4f6f8;
+      --text: #222222;
+      --muted: #555555;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      text-align: justify;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-bottom: 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    nav a:hover { color: var(--primary); }
+    nav a.active {
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    /* Section Banners */
+    .section-banner {
+      background: var(--surface);
+      padding: 2.2rem 5%;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 64px;
+    }
+    .section-banner h2 {
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3rem 5%;
+      scroll-margin-top: 64px;
+    }
+
+    /* Home / About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .profile-card { text-align: center; }
+    .profile-card img {
+      width: 100%;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .profile-card h1 {
+      font-size: 1.25rem;
+      margin-top: 1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .profile-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .profile-social {
+      margin-top: 0.9rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .profile-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 0.28rem 0.65rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+    .profile-social a:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .profile-emails {
       margin-top: 0.9rem;
       padding-top: 0.75rem;
       border-top: 1px solid var(--border);
@@ -34,3 +174,616 @@
       stroke-linejoin: round;
       flex-shrink: 0;
     }
+
+    .about-content h3 {
+      font-size: 1.15rem;
+      margin: 1.6rem 0 0.5rem;
+      color: var(--text);
+      text-align: left;
+    }
+    .about-content h3:first-child { margin-top: 0; }
+    .about-content p, .about-content li {
+      font-size: 0.96rem;
+      color: #333;
+      margin-bottom: 0.65rem;
+      text-align: justify;
+    }
+    .about-content ol { padding-left: 1.4rem; margin-bottom: 0.8rem; }
+
+    /* Education */
+    .edu-block {
+      max-width: 880px;
+      margin: 0 auto 2.8rem;
+    }
+    .edu-block:last-child { margin-bottom: 0; }
+    .edu-block h3 {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .edu-thesis {
+      text-align: center;
+      font-style: italic;
+      text-decoration: underline;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .edu-meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+      text-align: justify;
+    }
+    .edu-block p, .edu-block li { text-align: justify; }
+    .edu-block ul { padding-left: 1.4rem; margin: 0.4rem 0 1rem; }
+
+    /* Certifications */
+    .cert-group-title {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 2.2rem 0 1.2rem;
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+    .cert-card {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      background: #fff;
+      text-align: center;
+      border-radius: 4px;
+    }
+    .cert-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .cert-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: block;
+      text-align: center;
+    }
+
+    /* Research Projects */
+    .research-item {
+      max-width: 900px;
+      margin: 0 auto 2.2rem;
+    }
+    .research-item:last-child { margin-bottom: 0; }
+    .research-item h3 {
+      text-align: center;
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+    .research-item p {
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+      text-align: justify;
+    }
+
+    /* Design Projects Grid */
+    .design-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .design-card {
+      text-align: center;
+    }
+    .design-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      margin-bottom: 0.9rem;
+    }
+    .design-card h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .design-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: justify;
+    }
+    .read-more {
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: underline;
+    }
+    .read-more:hover {
+      color: var(--primary-dark);
+    }
+
+    /* Skills & Standards */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.2rem;
+    }
+    .col-card h3 {
+      color: var(--primary);
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .col-card ul { padding-left: 1.2rem; margin-bottom: 0.9rem; font-size: 0.92rem; }
+    .col-card li { margin-bottom: 0.35rem; text-align: justify; }
+    .col-card p { text-align: justify; }
+    .col-card img {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-top: 0.8rem;
+    }
+
+    /* Presentations & Awards */
+    .award-row {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+    .award-row:last-child { margin-bottom: 0; }
+    .award-row img {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .award-row h3 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+      text-align: left;
+    }
+    .award-row p { text-align: justify; }
+
+    /* Fellowships and Scholarships */
+    .fellowship-list {
+      max-width: 900px;
+      margin: 0 auto;
+      padding-left: 1.4rem;
+    }
+    .fellowship-list li {
+      font-size: 0.98rem;
+      color: #333;
+      margin-bottom: 0.85rem;
+      text-align: justify;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: center;
+      padding: 2rem 5%;
+      margin-top: 2rem;
+    }
+    footer p { text-align: center; }
+    footer a {
+      color: #ffffff;
+      text-decoration: underline;
+      margin: 0 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 820px) {
+      .about-grid, .award-row { grid-template-columns: 1fr; }
+      .profile-card img { max-width: 260px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#home" class="brand">Ayodeji N. Oyedeji</a>
+    <nav id="main-nav">
+      <a href="#home" class="active">Home</a>
+      <a href="#education">Education &amp; Qualifications</a>
+      <a href="https://scholar.google.com/citations?user=xe601NsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Publications</a>
+      <a href="#research">Research &amp; Design Projects</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#awards">Presentations &amp; Awards</a>
+      <a href="https://drive.google.com/file/d/1_PdzX_p5U2GtF3lUztXGjNYxgKlC100U/view" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+  </header>
+
+  <!-- HOME / ABOUT -->
+  <section id="home" class="container">
+    <div class="about-grid">
+      <div class="profile-card">
+        <img src="Oyedeji%20AN.png" alt="Ayodeji N. Oyedeji, PhD">
+        <h1>Ayodeji N. Oyedeji, PhD.</h1>
+        <p>Industrial and Materials Engineer</p>
+        <div class="profile-social" aria-label="Academic and social profiles">
+          <a href="https://linkedin.com/in/ayodeji-nathaniel-oyedeji" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=xe601NsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a href="https://orcid.org/0000-0003-2725-9250" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <a href="https://www.researchgate.net/profile/Ayodeji-Oyedeji-4?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+        </div>
+        <div class="profile-emails" aria-label="Email addresses">
+          <a href="mailto:oyedejiayodeji@yahoo.com" title="oyedejiayodeji@yahoo.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            Personal Email
+          </a>
+          <a href="mailto:oyedejiayodeji@sun.ac.za" title="oyedejiayodeji@sun.ac.za">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            Institutional Email
+          </a>
+        </div>
+      </div>
+      <div class="about-content">
+        <h3>About me</h3>
+        <p>I am Dr Ayodeji N. Oyedeji, a post-doctoral research fellow specialising in emerging technologies, including advanced and laser-based manufacturing, materials science, and composite systems. My research leverages data-driven process analysis and optimisation, process–structure–property interaction and advanced manufacturing methods to develop novel materials suitable for advanced industrial applications with improved properties. My work focuses on understanding process interactions to develop data-driven models that enhance performance, reduce costs, and advance efficiency.</p>
+        <p>Outside of my research, you can find me watching football, documentaries, TV shows, or reading fantasy books. I enjoy travelling to experience different cultures. I am passionate about learning new skills and mentoring young people.</p>
+
+        <h3>Research Focus</h3>
+        <p>My academic interests include laser-based additive manufacturing, materials science, data-driven models, multiphysics AM simulation, and Industrial Engineering Management. My research projects address the following United Nations Sustainable Development Goals (SDGs):</p>
+        <ol>
+          <li>SDG 9 – Industry, Innovation, and Infrastructure</li>
+          <li>SDG 4 – Quality Education</li>
+          <li>SDG 3 – Good Health and Well-being</li>
+        </ol>
+
+        <h3>Background</h3>
+        <p>I have a doctorate in Industrial Engineering from Stellenbosch University, South Africa. For my doctoral research, I developed the process–structure–property interactions of three novel composites produced by laser powder bed fusion. I employed numerical models to predict the residual stresses in these composites, with experimental validation using neutron diffraction. I completed my master's degree in Mechanical Engineering at Ahmadu Bello University, Nigeria, with a focus on developing an oil palm harvesting robot to address the ergonomic challenges of traditional oil palm harvesting. I completed my undergraduate studies in Mechanical Engineering at the same university, focusing on weight reduction in the braking system of an environmentally friendly vehicle. I have assisted in tutoring undergraduate courses and supervising student projects on topics including engineering management, biomaterials, and additive manufacturing.</p>
+
+        <h3>Industrial and Academic Development</h3>
+        <p>As a Registered Member of the Engineering Council of South Africa (ECSA), Southern African Institute for Industrial Engineering (SAIIE), South African Institution of Mechanical Engineering (SAIMechE), Nigerian Institution of Mechanical Engineers (NIMechE), and the Nigerian Society of Engineers (NSE), I am committed to driving innovation and sustainability within the engineering industry. My goal is to bridge the gap between research and practical application by developing efficient manufacturing processes, advanced materials, and smart engineering solutions.</p>
+        <p>Academically, I am an active reviewer for international journals, including <em>Advanced Engineering Materials</em> (Wiley), <em>Additive Manufacturing</em> (Elsevier), <em>Biomass Conversion and Biorefinery</em> (Springer), <em>Iranian Polymer</em> (Springer), <em>Discover Biotechnology</em> (Springer), <em>Social Sciences and Humanities Open</em> (Elsevier), and <em>Next Materials</em> (Elsevier), as well as conferences including the Rapid Product Development Association of South Africa conference.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <div id="education" class="section-banner"><h2>Education</h2></div>
+  <section class="container">
+    <div class="edu-block">
+      <h3>PhD in Industrial Engineering</h3>
+      <p class="edu-thesis">Laser Powder Bed Fusion of Invar-based Metal Matrix Composites Reinforced with Ceramic Particles: Relationships Between Residual Stresses, Microstructure, and Mechanical Properties</p>
+      <p class="edu-meta"><strong>Date:</strong> Feb 2022 – Dec 2025 &nbsp;|&nbsp; <strong>Institution:</strong> Stellenbosch University, South Africa</p>
+      <p>This research advanced the properties of Invar, an Iron-Nickel alloy, by creating three novel Invar metal matrix composites using titanium carbide, titanium nitride and titanium-carbonitride particles. Laser powder bed fusion manufacturing process parameters were determined according to a design of experiments and statistical approach. The new materials achieved 62–86% higher hardness, 38–73% greater tensile strength, and 23–60% improved wear resistance compared to Invar. Relationships between microstructure, processing parameters and residual stresses were established, with a manufacturing feasibility framework developed.</p>
+      <p><strong>Collaborations &amp; Engagements:</strong></p>
+      <ul>
+        <li>South African Nuclear Energy Corporation (Necsa)</li>
+        <li>Fraunhofer Institute for Ceramic Technologies and Systems</li>
+      </ul>
+      <p><strong>Funding:</strong></p>
+      <ul>
+        <li>Education for Laser-based Manufacturing project, funded by the Intra-Africa Academic Mobility Scheme of the European Union</li>
+        <li>The National Research Foundation (NRF) in South Africa</li>
+      </ul>
+    </div>
+
+    <div class="edu-block">
+      <h3>MSc in Mechanical Engineering</h3>
+      <p class="edu-thesis">Development and Performance Evaluation of a Prototype Oil Palm Fruit Harvester</p>
+      <p class="edu-meta"><strong>Date:</strong> Jan 2018 – Apr 2021 &nbsp;|&nbsp; <strong>Institution:</strong> Ahmadu Bello University, Nigeria</p>
+      <p>This study developed and tested an electromechanical oil palm harvester in Oyo State, Nigeria, with an Arduino communication system linked to an Android app for control and feedback. The results demonstrated reliable performance, characterised by accurate motor responses and satisfactory climbing and descending speeds.</p>
+      <p><strong>Collaborations &amp; Engagements:</strong></p>
+      <ul><li>EmbEddet Systems</li></ul>
+      <p><strong>Funding:</strong></p>
+      <ul><li>Petroleum Technology Development Fund (PTDF) national scholarship scheme</li></ul>
+    </div>
+
+    <div class="edu-block">
+      <h3>BEng in Mechanical Engineering</h3>
+      <p class="edu-meta"><strong>Institution:</strong> Ahmadu Bello University, Nigeria</p>
+      <p>A lightweight and effective braking system was developed for the Shell Eco-marathon vehicle using locally available materials. It met the design goals and passed technical inspection, producing a braking force of 4022.1 N, stopping within 5.93 m, and holding the car on a 12.95° slope.</p>
+      <p><strong>Collaborations &amp; Engagements:</strong></p>
+      <ul><li>Technical Workshop, Department of Mechanical Engineering, Ahmadu Bello University, Nigeria</li></ul>
+      <p><strong>Funding:</strong></p>
+      <ul>
+        <li>Shell Nigeria</li>
+        <li>The MTN Foundation Science and Technology Scheme</li>
+        <li>The Federal Government of Nigeria Scholarship Board</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- QUALIFICATIONS & CERTIFICATIONS -->
+  <div class="section-banner"><h2>Qualifications &amp; Certifications</h2></div>
+  <section class="container">
+    <h3 class="cert-group-title">Computer Aided Design Certificates</h3>
+    <div class="cert-grid" style="max-width: 460px; margin: 0 auto;">
+      <div class="cert-card">
+        <img src="CSWA%20Certificate.png" alt="CSWA Certificate">
+        <span>SOLIDWORKS Design Associate (CSWA) — Feb 19, 2026</span>
+      </div>
+    </div>
+
+    <h3 class="cert-group-title">Additive Manufacturing Certificates</h3>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <img src="ASU%20Certificate.jpg" alt="Arizona State University Certificate">
+        <span>Arizona State University (Coursera) — Selective Laser Sintering and Metal LPBF</span>
+      </div>
+      <div class="cert-card">
+        <img src="Alaska%20Certificate.jpg" alt="University of Alaska Fairbanks Certificate">
+        <span>University of Alaska Fairbanks (edX) — MAKE1x: 3D Printing Essentials</span>
+      </div>
+      <div class="cert-card">
+        <img src="OpenLearn%20Certificate.png" alt="OpenLearn Certificate">
+        <span>The Open University (OpenLearn) — Additive Manufacturing</span>
+      </div>
+      <div class="cert-card">
+        <img src="BCG%20Certificate.jpg" alt="BCG Certificate">
+        <span>BCG (InsideSherpa) — Open-Access Design Virtual Experience Program</span>
+      </div>
+    </div>
+
+    <h3 class="cert-group-title">Data Analysis Certificates</h3>
+    <div class="cert-grid" style="max-width: 760px; margin: 0 auto;">
+      <div class="cert-card">
+        <img src="EDUCBA%201%20Certificate.jpg" alt="EDUCBA R Certificate">
+        <span>EDUCBA — R Programming: Practical Data Science Using R</span>
+      </div>
+      <div class="cert-card">
+        <img src="EDUCBA%202%20Certificate.jpg" alt="EDUCBA Excel Certificate">
+        <span>EDUCBA — Microsoft Excel Course (Beginners)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH PROJECTS -->
+  <div id="research" class="section-banner"><h2>Research Projects</h2></div>
+  <section class="container">
+    <div class="research-item">
+      <h3>Laser Powder Bed Fusion of Metal Matrix Composites: Process–Structure–Property</h3>
+      <p>Investigates how Laser Powder Bed Fusion (PBF-LB) process parameters influence the microstructure and properties of metal matrix composites (MMCs), to optimise their performance for advanced engineering applications.</p>
+      <p><strong>Tools and Methods:</strong> PBF-LB processing, SEM, XRD, EBSD, hardness testing, tensile testing, MSC Simufact Additive, data analysis, ANSYS Mechanical.</p>
+    </div>
+    <div class="research-item">
+      <h3>Valorisation of Biowastes for Mechanically Stable and Porous Hydroxyapatite Scaffolds</h3>
+      <p>Optimises sintering conditions and develops biowaste-derived composite materials to enhance the mechanical strength, porosity, and biological performance of hydroxyapatite-based scaffolds for osteoporotic bone regeneration.</p>
+      <p><strong>Tools and Methods:</strong> Materials synthesis, sintering (including two-stage sintering), XRD, SEM, FTIR, and mechanical testing.</p>
+    </div>
+    <div class="research-item">
+      <h3>Innovative Pedagogies for Engineering Education</h3>
+      <p>Designs and applies learner-centred teaching strategies, such as the CACPLA model, to enhance student engagement and improve learning outcomes in materials science and bioengineering education in resource-limited settings.</p>
+      <p><strong>Tools and Methods:</strong> Educational design, curriculum development, Moodle, Google Classroom, Microsoft Teams, student feedback and assessments.</p>
+    </div>
+  </section>
+
+  <!-- DESIGN PROJECTS -->
+  <div class="section-banner"><h2>Design Projects</h2></div>
+  <section class="container">
+    <div class="design-grid">
+      <div class="design-card">
+        <img src="Project%201.png" alt="Military Solar-Powered Cooking Vehicle">
+        <h3>Military Solar-Powered Cooking Vehicle</h3>
+        <p>To assist soldiers at the forefront of combating security insurgency in Nigeria, an off-grid mobile cooking unit powered by roof- and wing-mounted solar panels was developed. <a class="read-more" href="https://x.com/DefenseNigeria/status/1257537970564980738/photo/3" target="_blank" rel="noopener noreferrer">Read more</a></p>
+      </div>
+      <div class="design-card">
+        <img src="Project%202.jpg" alt="Multi-Row Mechanical Planter">
+        <h3>Multi-Row Mechanical Planter</h3>
+        <p>A tractor-drawn agricultural implement for the precise sowing of soybean seeds was designed. This resulted in a seed delivery rate of 48.2 kg/ha and a field efficiency of 75.7%. <a class="read-more" href="https://rsisinternational.org/journals/ijrsi/digital-library/volume-9-issue-5/09-14.pdf" target="_blank" rel="noopener noreferrer">Read more</a></p>
+      </div>
+      <div class="design-card">
+        <img src="Project%203.png" alt="Indirect Solar Convection Dryer">
+        <h3>Indirect Solar Convection Dryer</h3>
+        <p>A thermal collector unit that channels heated air into a vertical drying chamber was designed as a passive heating system for food preservation without direct UV damage.</p>
+      </div>
+      <div class="design-card">
+        <img src="Project%204.jpg" alt="Motorised Peanut Shelling Machine">
+        <h3>Motorised Peanut Shelling Machine</h3>
+        <p>To improve peanut productivity, a motorised peanut shelling machine was designed. This resulted in a shelling efficiency of 98% and a throughput capacity of 160 kg/hr. <a class="read-more" href="https://rsisinternational.org/journals/ijrsi/digital-library/volume-6-issue-6/30-35.pdf" target="_blank" rel="noopener noreferrer">Read more</a></p>
+      </div>
+      <div class="design-card">
+        <img src="Project%205.jpg" alt="Essential Oil Distillation Unit">
+        <h3>Essential Oil Distillation Unit</h3>
+        <p>A steam distillation system for extracting aromatic compounds and herbal oils was designed to enhance efficient, high-quality production.</p>
+      </div>
+      <div class="design-card">
+        <img src="Project%206.jpg" alt="Laboratory-scale charcoal-fired oven">
+        <h3>Laboratory-scale charcoal-fired oven</h3>
+        <p>Deproteination of wastes using open-air burning poses health risks. Hence, a charcoal-fired oven coupled with a thermochemical protocol was designed. <a class="read-more" href="https://link.springer.com/article/10.1557/s43580-023-00493-6" target="_blank" rel="noopener noreferrer">Read more</a></p>
+      </div>
+      <div class="design-card">
+        <img src="Project%207.jpg" alt="Mobile Paver Production Unit">
+        <h3>Mobile Paver Production Unit</h3>
+        <p>An integrated mixing and vibrating station for manufacturing concrete paver blocks was developed. It supports small-scale construction and paving businesses.</p>
+      </div>
+      <div class="design-card">
+        <img src="Project%208.jpg" alt="A Dual-Mode Industrial Robotic Transporter">
+        <h3>A Dual-Mode Industrial Robotic Transporter</h3>
+        <p>To enhance material handling operations, a dual-mode industrial robotic transporter was designed, offering both autonomous and manual control for industrial use.</p>
+      </div>
+      <div class="design-card">
+        <img src="Project%209.jpg" alt="Automated Pneumatic Bottling Line">
+        <h3>Automated Pneumatic Bottling Line</h3>
+        <p>A multi-head gravity/pneumatic filling system with an automated conveyor belt was developed. Designed to fill units simultaneously, it features sensor-based bottle detection.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS & STANDARDS -->
+  <div id="expertise" class="section-banner"><h2>Skills</h2></div>
+  <section class="container">
+    <div class="three-col">
+      <div class="col-card">
+        <h3>Production &amp; Materials</h3>
+        <ul>
+          <li>Laser Powder Bed Fusion (PBF-LB) of metal matrix composites</li>
+          <li>Powder handling and preparation</li>
+          <li>Selective laser melting parameter optimisation</li>
+          <li>Sintering and two-stage sintering of ceramics</li>
+          <li>Surface modification and polishing</li>
+          <li>Mechanical and thermal post-processing treatments</li>
+        </ul>
+        <p><strong>Software:</strong> SolidWorks, JMat Pro, ANSYS Mechanical</p>
+        <img src="Skill%201.jpg" alt="PBF-LB Printed Samples">
+      </div>
+      <div class="col-card">
+        <h3>Characterisation &amp; Data Analysis</h3>
+        <ul>
+          <li>Microstructural characterisation (SEM, EBSD, XRD, EDS, OM)</li>
+          <li>Phase analysis and crystallographic texture evaluation</li>
+          <li>Mechanical testing (hardness, tensile, and wear testing)</li>
+          <li>Porosity, grain size, and density analysis</li>
+          <li>Thermal and residual stress modelling</li>
+        </ul>
+        <p><strong>Software:</strong> ImageJ, OriginPro, MATLAB, Olympus Stream Essentials, Atex EBSD, Excel, Minitab, Design Expert, Python</p>
+        <img src="Skill%202.png" alt="Relative Density Contour Plot">
+      </div>
+      <div class="col-card">
+        <h3>Modelling &amp; Simulation</h3>
+        <ul>
+          <li>CAD modelling and design for additive manufacturing (DfAM)</li>
+          <li>Finite element analysis (FEA) and process simulation</li>
+          <li>Residual stress and thermal modelling of PBF-LB processes</li>
+          <li>Statistical analysis and process parameter optimisation</li>
+        </ul>
+        <p><strong>Software:</strong> SolidWorks, JMat Pro, ANSYS Mechanical, MSC Simufact Additive</p>
+        <img src="Skill%203.png" alt="FEA Total Displacement Simulation">
+      </div>
+    </div>
+  </section>
+
+  <div class="section-banner"><h2>Standard Test Methods</h2></div>
+  <section class="container">
+    <div class="three-col">
+      <div class="col-card">
+        <h3>Testing</h3>
+        <ul>
+          <li>Relative Density: ASTM B311</li>
+          <li>Vickers Hardness: ASTM B933</li>
+          <li>Tensile: ASTM E8/E8M</li>
+          <li>Coefficient of Thermal Expansion: ASTM E228</li>
+          <li>Sliding Wear: ASTM G99</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h3>Powder Metallurgy</h3>
+        <ul>
+          <li>Apparent Density: ASTM B213</li>
+          <li>Flowability: ASTM B212</li>
+          <li>Particle Size Analysis (Laser Diffraction): ISO 13320</li>
+          <li>PBF-LB Process Specification: ASTM F2924</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h3>Metallography</h3>
+        <ul>
+          <li>Sample Preparation: ASTM E3</li>
+          <li>Etching: ASTM E407</li>
+          <li>Grain Size Determination: ASTM E112</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-card" style="max-width: 340px; margin: 2rem auto 0;">
+      <h3>Characterisation</h3>
+      <ul>
+        <li>SEM/EDS Analysis: ASTM E1508</li>
+        <li>Digital Imaging: ASTM E1382</li>
+        <li>Phase Identification by XRD: ASTM E975</li>
+        <li>EBSD Characterisation: ASTM E2627</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PRESENTATIONS & AWARDS -->
+  <div id="awards" class="section-banner"><h2>Presentations and Awards</h2></div>
+  <section class="container">
+    <div class="award-row">
+      <img src="Presentation%201.png" alt="SU Research and Innovation Excellence Awards">
+      <div>
+        <h3>Nominee, Postgraduate Student Award, Stellenbosch University Research and Innovation Excellence Awards</h3>
+        <p>Recognises the best postgraduate students (Masters and PhD) who graduated at Stellenbosch University in the year preceding the award year (for the 2026 award year, the December 2025/March 2026 graduations count). <a class="read-more" href="https://files.su.ac.za/public/stellenbosch-university/documents/2026-10/research-awards-booklet.pdf" target="_blank" rel="noopener noreferrer">Read more</a></p>
+      </div>
+    </div>
+    <div class="award-row">
+      <img src="Presentation%202.jpg" alt="Euro PM2025 Scotland">
+      <div>
+        <h3>Presentation at the Euro Powder Metallurgy 2025 Congress and Exhibition, Scotland</h3>
+        <p><em>Influence of Stress Relief Annealing on the Hardness and Sliding Wear of Invar and Invar-10wt%TiC Manufactured by Laser Powder Bed Fusion</em></p>
+      </div>
+    </div>
+    <div class="award-row">
+      <img src="Presentation%203.jpg" alt="RAPDASA 24th Annual Conference">
+      <div>
+        <h3>Presentation at the Rapid Product Development Association of South Africa (RAPDASA) 24th Annual International Conference, Pretoria</h3>
+        <p><em>Numerical Methods in Predicting Residual Stresses in Laser Powder Bed Fusion Developed Parts – a Review</em></p>
+      </div>
+    </div>
+    <div class="award-row">
+      <img src="Presentation%204.png" alt="Best Graduating Student Award">
+      <div>
+        <h3>Best Graduating Student, Mechanical Engineering Department, Ahmadu Bello University, Nigeria</h3>
+        <p>This is an Award of Excellence presented by the Nigerian Institution of Mechanical Engineers (Ahmadu Bello University, Zaria Chapter) to the best student in a graduating set at the Mechanical Engineering Department, Ahmadu Bello University, Nigeria.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FELLOWSHIPS AND SCHOLARSHIPS -->
+  <div id="fellowships" class="section-banner"><h2>Fellowships and Scholarships</h2></div>
+  <section class="container">
+    <ul class="fellowship-list">
+      <li>Rector’s Postdoctoral Fellowship Programme (RPFP) Award, Stellenbosch University, South Africa - 2026</li>
+      <li>PhD studentship for the Intra-Africa Academic Mobility Scheme, under the Education for Laser-based Manufacturing and funded by the European Commission - 2022</li>
+      <li>The Petroleum Trust Development Fund (PTDF) award for Master’s studies in Nigeria - 2020</li>
+      <li>The Nigerian Federal Government Scholarship Award for Undergraduate Studies - 2013</li>
+      <li>The MTN Foundation Scholarship Award for Undergraduate Studies - 2012</li>
+    </ul>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact">
+    <p>
+      <a href="mailto:oyedejiayodeji@yahoo.com" title="oyedejiayodeji@yahoo.com">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Personal Email
+      </a> |
+      <a href="mailto:oyedejiayodeji@sun.ac.za" title="oyedejiayodeji@sun.ac.za">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Institutional Email
+      </a>
+    </p>
+  </footer>
+
+  <!-- Active Tab Highlight on Scroll -->
+  <script>
+    (function () {
+      const sectionIds = ["home", "education", "research", "expertise", "awards"];
+      const navLinks = document.querySelectorAll('#main-nav a[href^="#"]');
+
+      function updateActiveTab() {
+        const scrollPos = window.scrollY + 120;
+        let currentId = sectionIds[0];
+
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollPos) {
+            currentId = id;
+          }
+        }
+
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveTab, { passive: true });
+      window.addEventListener("load", updateActiveTab);
+    })();
+  </script>
+
+</body>
+</html>
